@@ -1,0 +1,99 @@
+<!-- Section: product-digital-ruler.liquid -->
+<section class="pd-product">
+  <div class="container">
+    <div class="grid">
+      <!-- IMAGES -->
+      <div class="media-col">
+        {% if product.images.size > 0 %}
+          <div class="main-image">
+            <img src="{{ product.images.first | img_url: '1024x1024' }}" alt="{{ product.title }} - main image" id="mainProductImage">
+          </div>
+          <div class="thumbs">
+            {% for image in product.images %}
+              <img src="{{ image | img_url: '240x240' }}" alt="{{ product.title }} - image {{ forloop.index }}" class="thumb" data-src="{{ image | img_url: '1024x1024' }}">
+            {% endfor %}
+          </div>
+        {% else %}
+          <!-- placeholder images -->
+          <div class="main-image">
+            <img src="https://via.placeholder.com/1024?text=Add+Product+Images" alt="Add product images">
+          </div>
+        {% endif %}
+      </div>
+
+      <!-- PRODUCT INFO -->
+      <div class="info-col">
+        <h1 class="product-title">{{ product.title }}</h1>
+        <div class="price">
+          <span class="current-price">{{ product.price | money }}</span>
+        </div>
+
+        <div class="short-bullets">
+          <ul>
+            <li>Measures curves & flat surfaces</li>
+            <li>Rechargeable USB-C battery</li>
+            <li>Compact, pocketable design</li>
+            <li>Large LCD display</li>
+          </ul>
+        </div>
+
+        <!-- Add to cart -->
+        <form method="post" action="/cart/add" id="add-to-cart-form">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          <button type="submit" class="btn-add">Add to cart — Fast FREE shipping!</button>
+        </form>
+
+        <div class="tabs">
+          <details open>
+            <summary>Product details</summary>
+            <p>{{ product.description | strip_html | truncatewords: 80 }}</p>
+            <ul>
+              <li>Accuracy: ±0.1 cm (manufacturer spec)</li>
+              <li>Rechargeable USB-C</li>
+              <li>Includes: device, USB-C cable, pouch, manual</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>Shipping & returns</summary>
+            <p>Fast & FREE shipping (US). Orders ship within 1 business day. 30-day returns.</p>
+          </details>
+        </div>
+
+        <div class="trust">
+          <p>✅ Fast & FREE shipping • ✅ 30-day returns • ✅ 90-day limited warranty</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* Minimal styles - adapt to your theme */
+    .pd-product { padding: 40px 0; font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; color:#222; }
+    .container { max-width:1100px; margin:0 auto; }
+    .grid { display:flex; gap:30px; flex-wrap:wrap; }
+    .media-col { flex:1 1 420px; }
+    .info-col { flex:1 1 420px; }
+    .main-image img { width:100%; height:auto; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.08);}
+    .thumbs { display:flex; gap:8px; margin-top:10px; }
+    .thumbs img { width:64px; height:64px; object-fit:cover; border-radius:6px; cursor:pointer; opacity:.95; border:1px solid #eee;}
+    .product-title { font-size:24px; margin:0 0 10px; }
+    .price { margin-bottom:12px; font-size:20px; color:#111; }
+    .short-bullets ul { list-style:disc; padding-left:18px; margin:8px 0 18px; }
+    .btn-add { background:#0b72ff; color:#fff; padding:12px 18px; border:none; border-radius:8px; font-weight:600; cursor:pointer; }
+    .tabs details { border-top:1px solid #eee; padding:12px 0; }
+    .trust { margin-top:14px; color:#2a7a2a; font-weight:600; }
+    @media (max-width:800px) { .grid{flex-direction:column;} }
+  </style>
+
+  <script>
+    // thumbnail click to preview
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.classList.contains('thumb')){
+        var src = e.target.getAttribute('data-src');
+        var main = document.getElementById('mainProductImage');
+        if(main) main.src = src;
+      }
+    });
+  </script>
+</section>
